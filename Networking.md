@@ -151,13 +151,13 @@ perfectly safe. Docker uses different directories per storage driver
 
 If you are running devicemapper you will have
 
+/var/lib/docker/devicemapper
 
-/var/lib/docker/devicemapper 
-
-This directory will not be touched by changing storage drivers.  To get back you simply need to revert 
-the --storeage-driver flag change.  The references have directions on how to copy your containers and 
-images if you need to.  Its easier and much faster if you can rebuild new containers and pull new images, but you can
-copy all of your current containers and images. 
+This directory will not be touched by changing storage drivers. To get back you
+simply need to revert the --storeage-driver flag change. The references have
+directions on how to copy your containers and images if you need to. Its easier
+and much faster if you can rebuild new containers and pull new images, but you
+can copy all of your current containers and images.
 
 ### Check your current device driver
 
@@ -239,7 +239,15 @@ systemctl start docker
 
 Note: 'systemctl restart docker' doesnt alway work.
 
+If there are no errors, then test by using 'docker info' first, then 'docker ps
+-a'. There will be no images or containers listed. Try a simple test run like
 
+\$ docker run -it hello-world Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world 78445dd45222: Pull complete Digest:
+sha256:c5515758d4c5e1e838e9cd307f6c6a0d620b5e07e6f927b07d05f6d12a1ac8d7 Status:
+Downloaded newer image for hello-world:latest
 
-### 
+Hello from Docker! This message shows that your installation appears to be
+working correctly.
 
+The end
