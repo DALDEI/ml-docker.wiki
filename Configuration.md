@@ -11,7 +11,7 @@ particularly networking.
 Installation
 ------------
 
--   [Startup Options](Systemct.)
+-   [Configure Systemctl](Systemctl)
 
 -   [Configuring the Storage Engine](Storage.md)
 
