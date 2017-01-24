@@ -1,5 +1,5 @@
 ---
-title: General Configuration
+# General Configuration
 ---
 
 The default configuration of Docker is intended for simplicity of the ‘out of
@@ -20,7 +20,7 @@ Installation
 Initial Testing 
 ----------------
 
-##### environment variables
+#### environment variables
 
 Minimum should set DOCKER\_HOST to the URL to your docker engine, even if its
 local. Use the port configured in docker.conf \* port 2376 is the default for
