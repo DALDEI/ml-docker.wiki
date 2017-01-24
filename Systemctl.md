@@ -24,7 +24,7 @@ Example of /etc/yum.repos.d/docker.conf
 
 name=Docker Repository
 
-baseurl=https://yum.dockerproject.org/repo/main/centos/\$releasever/
+baseurl=https://yum.dockerproject.org/repo/main/centos/$releasever/
 
 enabled=1
 
@@ -116,17 +116,17 @@ Environment=
 
 ### Explanation of flags
 
-\--bip=\<subnet\>
+*--bip=\<subnet\>*
 
 `--tlsverify --tlscacert /etc/docker/ca.pem`  
 `--tlscert /etc/docker/server.pem --tlskey /etc/docker/server-key.pem`
 
 ##### Networking options
 
-See [Networking](Networking.md) for details on choosing the right values
+See [Networking](Networking) for details on choosing the right values
 
 #### Storage drive
 
 \--storage-driver overlay2
 
-See [Storage.md](Storage.md) for details
+See [Storage.md](Storage) for details
