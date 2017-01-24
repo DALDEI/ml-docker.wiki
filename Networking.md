@@ -1,6 +1,4 @@
----
-title: "Networking "
----
+# Networking
 
 These configurations are for a Linux V7 installation, other distributions are
 very similar except for Mac and Windows.
@@ -90,11 +88,9 @@ This corresponds to the following subnets in CIDR format, it gives docker a
 large address range for its own use (64k IP addresses), and 2 named networks of
 255 IPs’
 
-10.250.0.0/16
-
-192.168.200/24
-
-192.168.201/24
+- 10.250.0.0/16
+- 192.168.200/24
+- 192.168.201/24
 
 ### /etc/hosts
 
@@ -105,58 +101,38 @@ don’t specify the IP address are assigned from the DHCP range).
 
 Example of /etc/hosts – ADD these to the end. It helps if you keep to a simple
 naming pattern.
-
-\# network ml-docker
-
+```
+# network ml-docker
 192.168.200.128 ml-run-1
-
 192.168.200.129 ml-run-2
-
 192.168.200.130 ml-run-3
-
 192.168.200.131 ml-run-4
-
 192.168.200.132 ml-run-5
-
 192.168.200.133 ml-run-6
-
 192.168.200.134 ml-run-7
-
 192.168.200.135 ml-run-8
-
 192.168.200.136 ml-run-9
-
 192.168.200.137 ml-run-10
-
-\# network mlr-docker
-
+# network mlr-docker
 192.168.201.128 mlr-run-1
-
 192.168.201.129 mlr-run-2
-
 192.168.201.130 mlr-run-3
-
 192.168.201.131 mlr-run-4
-
 192.168.201.132 mlr-run-5
-
 192.168.201.133 mlr-run-6
-
 192.168.201.134 mlr-run-7
-
 192.168.201.135 mlr-run-8
-
 192.168.201.136 mlr-run-9
-
 192.168.201.137 mlr-run-10
+```
 
 You will need this information later so that the docker configuration and the
-ml-docker scripts will match the OS configuations.
+ml-docker scripts will match the OS configurations.
 
 Startup options in docker.conf
 ==============================
 
-See [Systemctl.md](Systemct.md) for how to add these options to Docker startup
+See [Systemctl](Systemctl) for how to add these options to Docker startup
 
 ### Enable TCP/REST Endpoint
 
@@ -213,23 +189,24 @@ docker will attempt to use the local connection with default values – that’s
 always what you want.
 
 If your only going to run one docker server from one host then you can hard-code
-these into your login sripts (.profile / .bashrc / .kshrc etc)
+these into your login scripts (.profile / .bashrc / .kshrc etc)
 
 I recommend that you make script file just for setting these variables so that
 in the future you can easily switch between docker environments.
 
 At minimum, you should set DOCKER\_HOST to the URL to your docker engine, even
 if its local. Use the port configured in docker.conf \* port 2376 is the default
-for SSLS/TLS \* port 2375 is the default for non-TLS. An example from my .bashrc
+for SSL/TLS \* port 2375 is the default for non-TLS. An example from my .bashrc
+```
+DOCKER_HOST=tcp://localhost:2376
 
-`DOCKER_HOST=tcp://localhost:2376`
-
-`# If using TLS set the following `  
-`DOCKER_TLS_VERIFY=1`  
-`DOCKER_CERT_PATH=/home/dlee/.docker/machine/machines/default`  
+# If using TLS set the following  
+DOCKER_TLS_VERIFY=1
+DOCKER_CERT_PATH=/home/dlee/.docker/machine/machines/default  
   
-`# if not usign TLS =`  
-`DOCKER_TLS_VERIFY=0`
+# if not using TLS
+DOCKER_TLS_VERIFY=0
+```
 
 If you use docker-machine, you should use the ‘docker-machine env’ command to
 set these. Or you can write a simple script to set the values according to your
@@ -255,123 +232,66 @@ dedicated for DCHCP, the upper 128 are for static IP addresses (in /etc/hosts).
 
 At the end it runs ‘docker network inspect’ which will print out your network
 configuration.
-
-\#!/bin/bash
-
-\# Example of creating a named network
-
-\# This allocates a named subnet based on a network defined in /etc/networks
-
-\# It assumes a /24 ( 255.255.255.0 ) network ( 254 IPs)
-
-\# Example: /etc/networks:
-
-\# ml-docker 192.168.66
-
-\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#
-
-\# create-network ml-docker
-
-\#
-
-\# Creates a network named 'ml-docker' with a /24 subnet
-
-\# Configures DHCP for the high 128 IPs leaving the low 128 for static IPs
-
-\#
-
-\# Notes on docker network cli ---
-
-\# --ip-range is like dhcp, if you dont specify an ip in docker run then it usse
-the ip-range
-
-\# Run with --ip=192.168.66. 1-127 , docker will allocate .128+
-
-\# Gateway is the outbound gateway IP, it should end in 1+ the loweset subnet
-IP,
-
-\# Note: the network will stay around until you remove it with 'docker network
-rm '
-
-\# You can see it with 'docker network ls' as well as 'route' or 'routel' or 'ip
-route'
-
-\#
-
+```
+#!/bin/bash
+# Example of creating a named network
+# This allocates a named subnet based on a network defined in /etc/networks
+# It assumes a /24 ( 255.255.255.0 ) network ( 254 IPs)
+# Example: /etc/networks:
+# ml-docker 192.168.66
+###########################################################
+# create-network ml-docker
+#
+# Creates a network named 'ml-docker' with a /24 subnet
+# Configures DHCP for the high 128 IPs leaving the low 128 for static IPs
+#
+# Notes on docker network cli ---
+# --ip-range is like dhcp, if you dont specify an ip in docker run then it used the ip-range
+# Run with --ip=192.168.66. 1-127 , docker will allocate .128+
+# Gateway is the outbound gateway IP, it should end in 1+ the loweset subnet IP,
+# Note: the network will stay around until you remove it with 'docker network rm '
+# You can see it with 'docker network ls' as well as 'route' or 'routel' or 'iproute'
+#
 net=\${1:-\${DOCKER\_NETWORK:-ml-docker}}
-
 subnet=\$(getent networks \$net \| awk '{print \$2;}')
-
 [ -z "\$subnet" ] && { echo "Create network \$net in /etc/networks" ; exit 1; }
-
 sub=\${subnet%.0}.1/24
-
 range=\${subnet%.0}.128/25
-
 gateway=\${subnet%.0}.1
-
 docker network create --subnet \$sub --driver bridge \\
-
 \--gateway \$gateway --ip-range \$range \$net
-
 docker network inspect \$net
-
-\# Remove with
-
-\# docker network rm ml-docker
-
-\#
+# Remove with
+# docker network rm ml-docker
+#
+```
 
 If all goes well it should look like this
-
 bin/create-network ml-docker
-
+```json
 [
-
 {
-
 "Name": "ml-docker",
-
 "Id": "7c4650337c5d1a072ceec0e3cd26874a950bdd5dba0994582ac53da68e4ab6e6",
-
 "Scope": "local",
-
 "Driver": "bridge",
-
 "EnableIPv6": false,
-
 "IPAM": {
-
 "Driver": "default",
-
 "Options": {},
-
 "Config": [
-
 {
-
 "Subnet": "192.168.200.1/24",
-
 "IPRange": "192.168.200.128/25",
-
 "Gateway": "192.168.200.1"
-
 }
-
 ]
-
 },
-
 "Internal": false,
-
 "Containers": {},
-
 "Options": {},
-
 "Labels": {}
-
 }
-
 ]
-
+```
 You are now ready to build and run docker containers, and clusters of MarkLogic.
