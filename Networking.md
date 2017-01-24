@@ -250,15 +250,14 @@ configuration.
 # Note: the network will stay around until you remove it with 'docker network rm '
 # You can see it with 'docker network ls' as well as 'route' or 'routel' or 'iproute'
 #
-net=\${1:-\${DOCKER\_NETWORK:-ml-docker}}
-subnet=\$(getent networks \$net \| awk '{print \$2;}')
-[ -z "\$subnet" ] && { echo "Create network \$net in /etc/networks" ; exit 1; }
-sub=\${subnet%.0}.1/24
-range=\${subnet%.0}.128/25
-gateway=\${subnet%.0}.1
-docker network create --subnet \$sub --driver bridge \\
-\--gateway \$gateway --ip-range \$range \$net
-docker network inspect \$net
+net=${1:-${DOCKER_NETWORK:-ml-docker}}
+subnet=$(getent networks $net | awk '{print $2;}')
+[ -z "$subnet" ] && { echo "Create network $net in /etc/networks" ; exit 1; }
+sub=${subnet%.0}.1/24
+range=${subnet%.0}.128/25
+gateway=${subnet%.0}.1
+docker network create --subnet $sub --driver bridge --gateway $gateway --ip-range $range $net
+docker network inspect $net
 # Remove with
 # docker network rm ml-docker
 #
