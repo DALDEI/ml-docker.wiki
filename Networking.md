@@ -230,6 +230,13 @@ dedicated for DCHCP, the upper 128 are for static IP addresses (in /etc/hosts).
 
 At the end it runs ‘docker network inspect’ which will print out your network
 configuration.
+
+The script calculates the correct values for the network name, subnet, gateway, drive and ip range and runs this command:
+
+`docker network create --subnet $sub --driver bridge --gateway $gateway --ip-range $range $net`
+
+
+
 ```
 #!/bin/bash
 # Example of creating a named network
