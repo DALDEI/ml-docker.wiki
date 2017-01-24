@@ -1,8 +1,4 @@
----
-title: Configuring the Storage Engine
----
-
-Storage engines and startup options
+# Storage engines and startup options
 ===================================
 
 This is an advanced option, see
@@ -55,7 +51,7 @@ can copy all of your current containers and images.
 
 test for overlay driver installed
 
-`lsmod | grep overlay`
+lsmod | grep overlay
 
 If this does not return "overlay" then you need to configure the kernal to load
 the overlay driver on boot.
@@ -74,22 +70,23 @@ To have it loaded on boot
 
 echo "overlay" \> /etc/modules-load.d/overlay.conf
 
-When complete, reboot and test using `docker info`
+When complete, reboot and test using docker info
 
 It should read something like this:
-
-`$ docker info`  
-`Containers: 5`  
-` Running: 0`  
-` Paused: 0`  
-` Stopped: 5`  
-`Images: 140`  
-`Server Version: 1.12.6`  
-`Storage Driver: overlay2`  
-` Backing Filesystem: xfs`  
-`Logging Driver: json-file`  
-`Cgroup Driver: cgroupf`  
-`....`
+```
+$ docker info  
+Containers: 5  
+ Running: 0  
+ Paused: 0  
+ Stopped: 5  
+Images: 140  
+Server Version: 1.12.6  
+Storage Driver: overlay2  
+ Backing Filesystem: xfs  
+Logging Driver: json-file  
+Cgroup Driver: cgroupf  
+....
+```
 
 The "Storage Driver" value should be 'overlay2'
 
