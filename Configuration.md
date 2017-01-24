@@ -11,7 +11,7 @@ particularly networking.
 Installation
 ------------
 
--   [Startup Options](Systemct.md)
+-   [Startup Options](Systemct.)
 
 -   [Configuring the Storage Engine](Storage.md)
 
@@ -40,18 +40,19 @@ DOCKER_TLS_VERIFY=0
 
 Verify your configuration by restarting docker and running a symple command. For
 systemctl based systems:
-
-`systemctl daemon-reload`  
-`systemctl stop docker`  
-`ps -eaf | grep docker  ## Make sure its not still running`  
-`systemctl start docker`
+```
+systemctl daemon-reload
+systemctl stop docker
+ps -eaf | grep docker  ## Make sure its not still running
+systemctl start docker
+```
 
 Note: 'systemctl restart docker' doesnt alway work – its beter to stop it and
 then verify its truly dead before restarting.
 
 If there are no errors, then test by using 'docker info' first, then 'docker ps
 -a'. There will be no images or containers listed. Try a simple test run like
-
+```
 \$ docker run -it hello-world Unable to find image 'hello-world:latest' locally
 latest: Pulling from library/hello-world 78445dd45222: Pull complete Digest:
 sha256:c5515758d4c5e1e838e9cd307f6c6a0d620b5e07e6f927b07d05f6d12a1ac8d7 Status:
@@ -59,3 +60,4 @@ Downloaded newer image for hello-world:latest
 
 Hello from Docker! This message shows that your installation appears to be
 working correctly.
+```
