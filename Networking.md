@@ -274,28 +274,38 @@ If all goes well it should look like this
 bin/create-network ml-docker
 ```json
 [
-{
-"Name": "ml-docker",
-"Id": "7c4650337c5d1a072ceec0e3cd26874a950bdd5dba0994582ac53da68e4ab6e6",
-"Scope": "local",
-"Driver": "bridge",
-"EnableIPv6": false,
-"IPAM": {
-"Driver": "default",
-"Options": {},
-"Config": [
-{
-"Subnet": "192.168.200.1/24",
-"IPRange": "192.168.200.128/25",
-"Gateway": "192.168.200.1"
-}
+    {
+        "Name": "ml-docker",
+        "Id": "7c4650337c5d1a072ceec0e3cd26874a950bdd5dba0994582ac53da68e4ab6e6",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {
+
+            },
+            "Config": [
+                {
+                    "Subnet": "192.168.200.1/24",
+                    "IPRange": "192.168.200.128/25",
+                    "Gateway": "192.168.200.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Containers": {
+
+        },
+        "Options": {
+
+        },
+        "Labels": {
+
+        }
+    }
 ]
-},
-"Internal": false,
-"Containers": {},
-"Options": {},
-"Labels": {}
-}
-]
+
+
 ```
 You are now ready to build and run docker containers, and clusters of MarkLogic.
