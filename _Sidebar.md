@@ -1,8 +1,6 @@
 
 [Home](Home)
-
-[Networking](Networking) 
-
-[Storage](Storage)
-
-[Configure Systemctl](Systemctl)
+[Initial Configuration][Configuration]
+-   [Configure Systemctl](Systemctl)
+-   [Configuring the Storage Engine](Storage)
+-   [Configuring the Networking](Networking)
