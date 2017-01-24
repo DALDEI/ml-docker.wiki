@@ -77,13 +77,11 @@ examples are likely to be just fine for you. For each subnet, make an entry in
 
 Example: add the following in /etc/networks , make sure these do not conflict
 with other entries.
-
+```
 docker0 10.250
-
 ml-docker 192.168.200
-
 mlr-docker 192.168.201
-
+```
 This corresponds to the following subnets in CIDR format, it gives docker a
 large address range for its own use (64k IP addresses), and 2 named networks of
 255 IPs’
