@@ -17,3 +17,5 @@ Installation
 -   [Configuring the Storage Engine](Storage.md)
 
 -   [Configuring the Networking](Networking.md)
+
+-  [Inital Testing](InitalTesting)
