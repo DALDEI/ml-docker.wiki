@@ -10,7 +10,6 @@ particularly networking.
 
 Installation
 ------------
--   [General Configuration guidelines](Configuration)
 
 -   [Configure Systemctl](Systemctl)
 
